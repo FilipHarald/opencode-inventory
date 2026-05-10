@@ -32,11 +32,15 @@ const home = () => process.env.HOME ?? ""
 const stripJsonComments = (value: string) => value.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "")
 
 const loadConfig = (): Config => {
-  try {
-    return JSON.parse(stripJsonComments(readFileSync(join(__dirname, "inventory.jsonc"), "utf8")))
-  } catch {
-    return {}
+  const paths = [join(home(), ".config", "opencode", "plugins", "inventory.jsonc"), join(__dirname, "inventory.jsonc")]
+  for (const path of paths) {
+    try {
+      return JSON.parse(stripJsonComments(readFileSync(path, "utf8")))
+    } catch {
+      // Try the next config location.
+    }
   }
+  return {}
 }
 
 const shortPath = (value: string | undefined) => {
