@@ -41,6 +41,20 @@ Open the command palette and run `Inventory` to browse the full inventory.
 
 The plugin also shows a compact panel on the OpenCode home/startup screen by default.
 
+### Screenshots
+
+Startup/home panel:
+
+![OpenCode Inventory startup panel](imgs/start-screen.png)
+
+Searchable inventory dialog:
+
+![OpenCode Inventory search dialog](imgs/search-1.png)
+
+Filtered inventory results:
+
+![OpenCode Inventory filtered search results](imgs/search-2.png)
+
 ## Configuration
 
 Config file location after deploy: `~/.config/opencode/plugins/inventory.jsonc`
