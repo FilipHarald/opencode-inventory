@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "startupPanel": {
+    // Set to false to hide the inventory panel on the OpenCode home/startup screen.
+    // The Inventory command remains available in the command palette.
+    "enabled": true
+  }
+}
